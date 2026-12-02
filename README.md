@@ -402,3 +402,9 @@ No garantizan 60 FPS constantes en todas las situaciones.
 
 **Nota:** Las correcciones propuestas deben comprobarse
 mediante pruebas antes de considerarse soluciones definitivas.
+
+## EVIDENCIA EN VIDEO
+
+Registro audiovisual de las pruebas realizadas con Mario Kart World.
+
+[▶ VER VIDEO: ASXACXA.mp4](evidencias/ASXACXA.mp4)
