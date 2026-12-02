@@ -294,3 +294,9 @@ en Apple Silicon, buscando 60 FPS, estabilidad y menor
 consumo energético.
 
 Proyecto de investigación y optimización independiente.
+
+---
+
+## OTRA GUIA
+
+[Guia para ejecutar juegos de Nintendo Switch con Astris](GUIA-ASTRIS.md)
