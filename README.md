@@ -31,25 +31,42 @@ Descarga las aplicaciones desde sus páginas oficiales.
 
 ### A. HERMIT
 
-Aplicación principal para preparar, compilar y ejecutar los juegos.
+Aplicacion principal para preparar, compilar e instalar Mario Kart World en Mac.
 
-DESCARGA:
-https://github.com/azmasm/hermit/releases/latest
+DESCARGA DIRECTA DESDE TERMINAL
 
-Repositorio:
-https://github.com/azmasm/hermit
+1. Abre Terminal.
+2. Copia y pega este bloque completo:
 
-### B. NXNATIVE
+```bash
+mkdir -p "$HOME/Downloads"
 
-Motor de ejecución para juegos de Nintendo en Apple Silicon.
+ASSET_URL="$(curl -fsSL https://api.github.com/repos/azmasm/hermit/releases/latest | python3 -c 'import json,sys; d=json.load(sys.stdin); a=[x["browser_download_url"] for x in d.get("assets",[]) if x["name"].lower().endswith(".pkg")]; print(a[0] if a else "")')"
 
-Repositorio oficial:
-https://github.com/seedds/nxnative
+if [ -z "$ASSET_URL" ]; then
+    echo "No se encontro el instalador PKG."
+    exit 1
+fi
 
-Documentación para Mac:
-https://nxnative.org/mac/
+curl -fL "$ASSET_URL" -o "$HOME/Downloads/Hermit.pkg"
 
-### C. XCODE
+echo "Descarga completada."
+open "$HOME/Downloads/Hermit.pkg"
+```
+
+3. Se descargara y abrira el instalador.
+4. Sigue los pasos que aparecen en pantalla.
+5. Abre Hermit desde Aplicaciones.
+
+IMPORTANTE: Descarga el instalador desde las versiones oficiales del proyecto.
+
+B. NXNATIVE
+
+Motor de ejecucion utilizado en nuestras pruebas.
+
+No se incluye una descarga independiente de nxnative en esta guia. El proyecto no publica un instalador PKG separado. Conserva el perfil de ejecucion indicado en nuestra configuracion de rendimiento.
+
+C. XCODE
 
 Herramientas de desarrollo y compilación de Apple.
 
