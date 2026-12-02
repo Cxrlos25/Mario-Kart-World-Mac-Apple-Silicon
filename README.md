@@ -321,6 +321,9 @@ las pruebas reales de Mario Kart World en MacBook Air M4.
 
 ### 1. Errores graficos: lineas negras y huecos
 
+![Captura del error gráfico](imagenes/error-grafico.jpeg)
+
+
 **Problema observado:**
 - Aparicion de zonas negras en el escenario.
 - Geometria que no se representa correctamente.
