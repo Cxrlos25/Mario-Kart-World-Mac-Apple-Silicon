@@ -313,3 +313,91 @@ consumo energético.
 Proyecto de investigación y optimización independiente.
 
 ---
+
+## ERRORES Y SOLUCIONES
+
+En esta seccion documentamos los problemas encontrados durante
+las pruebas reales de Mario Kart World en MacBook Air M4.
+
+### 1. Errores graficos: lineas negras y huecos
+
+**Problema observado:**
+- Aparicion de zonas negras en el escenario.
+- Geometria que no se representa correctamente.
+- Defectos visuales durante las carreras.
+
+**Procedimiento para diagnosticarlo:**
+1. Cerrar el juego.
+2. Guardar una copia de seguridad de env.txt.
+3. Desactivar temporalmente Performance Mode.
+4. Si el perfil lo permite, probar DM_NVN_SKIP_FS=0.
+5. Abrir nuevamente el juego desde Hermit.
+6. Revisar exactamente la misma zona del escenario.
+
+IMPORTANTE: DM_NVN_SKIP_FS es un parametro que debemos aislar
+en las pruebas. No se ha confirmado que sea la causa unica
+de todos los defectos graficos.
+
+### 2. Caidas de FPS durante las carreras
+
+**Problema observado:**
+- Descensos momentaneos de 60 a 50 FPS durante situaciones
+  de mayor carga grafica.
+- Variaciones en los tiempos de fotograma.
+
+**Procedimiento de revision:**
+1. Comprobar el perfil mkw-neo (low memory).
+2. Esperar la compilacion de shaders.
+3. Revisar consumo de CPU y GPU.
+4. Comprobar memoria y estado termico.
+5. Repetir las pruebas en las mismas condiciones.
+
+### 3. Problemas al modificar la configuracion
+
+**Riesgo:** una modificacion incorrecta de env.txt puede
+afectar el funcionamiento del juego.
+
+**Prevencion:**
+- Crear una copia de seguridad antes de modificar.
+- Cerrar el juego antes de realizar cambios.
+- Modificar un parametro por prueba.
+- Restaurar el archivo anterior si aparecen problemas.
+
+### 4. Resolucion y escala de renderizado
+
+En una captura de nuestras pruebas, el indicador de nxnative
+mostro una salida de 3840x2160.
+
+La escala DM_RENDER_SCALE=0.625 es un parametro de renderizado
+interno y no demuestra por si sola la resolucion de salida.
+
+Se debe comprobar la resolucion mediante el indicador
+de nxnative.
+
+### 5. Verificacion del rendimiento
+
+Resultados registrados en una prueba de 300 fotogramas:
+
+| Metrica | Resultado |
+|---|---:|
+| FPS reportados | 60.0 |
+| Frame time p50 | 16.40 ms |
+| Frame time p95 | 20.39 ms |
+| Frame time maximo | 23.90 ms |
+| GPU p50 | 13.43 ms |
+| GPU p95 | 14.63 ms |
+| GPU maximo | 16.37 ms |
+
+Estos resultados corresponden a una prueba concreta.
+No garantizan 60 FPS constantes en todas las situaciones.
+
+### 6. Buenas practicas
+
+- No modificar varios parametros simultaneamente.
+- Conservar copias de seguridad.
+- Registrar cada cambio realizado.
+- Comprobar los resultados antes de aplicar nuevos ajustes.
+- Documentar los errores y las soluciones verificadas.
+
+**Nota:** Las correcciones propuestas deben comprobarse
+mediante pruebas antes de considerarse soluciones definitivas.
