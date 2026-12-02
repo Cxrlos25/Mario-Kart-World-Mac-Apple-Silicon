@@ -1,75 +1,313 @@
-# Mario Kart World — MacBook Air M4
+# MARIO KART WORLD EN MACBOOK AIR M4
 
-Guía basada en nuestra configuración y pruebas en un MacBook Air M4 de 16 GB.
+Guía completa para instalar, configurar y optimizar Mario Kart World
+en Mac con Apple Silicon.
 
-## Aplicaciones utilizadas
+Este proyecto documenta nuestras pruebas en un MacBook Air M4 de 16 GB,
+utilizando el juego original y las herramientas Hermit y nxnative.
 
-- **Hermit**: prepara, instala y ejecuta el juego.
-- **nxnative — `mkw-neo (low memory)`**: motor/perfil usado para Mario Kart World.
-- **Terminal**: aplica la configuración y ejecuta las pruebas.
-- **macOS**: `powermetrics`, `memory_pressure` y `pmset` para diagnóstico.
-- **Astris**: se usó aparte para Mario Kart 8 Deluxe; no ejecuta Mario Kart World.
+---
 
-## Juego original
+# 1. REQUISITOS
 
-Usa tu propia copia original de **Mario Kart World**, obtenida legalmente y preparada en tu Mac mediante Hermit. Este repositorio no contiene ni distribuye el juego, ROM, XCI/NSP, firmware, claves ni archivos protegidos de Nintendo. Mario Kart 8 Deluxe es otro juego y sus archivos no sirven para instalar Mario Kart World.
+Antes de comenzar necesitas:
 
-## Pasos que seguimos
+- Mac con procesador Apple Silicon (M1, M2, M3, M4 o posterior).
+- macOS 26 o posterior para Hermit.
+- 16 GB de RAM como referencia de nuestro equipo.
+- Espacio libre suficiente para compilar el juego.
+- Conexión a Internet.
+- Tu propia copia original de Mario Kart World.
 
-1. Instalar Hermit desde su instalador oficial `.pkg` y abrirlo.
-2. En Hermit, seleccionar Mario Kart World y el perfil **`mkw-neo (low memory)` de nxnative**.
-3. Preparar el juego con tu copia original.
-4. En los ajustes del perfil, seleccionar **`DM_FAST_720`** (escala `0.625` y escalador MetalFX).
-5. Activar **Performance Mode**. En este perfil equivale a `DM_NVN_SKIP_FS=1` y omite una actualización de reflejos ambientales.
-6. Cerrar el juego y ejecutar el comando de aplicación de abajo.
-7. Volver a abrir Mario Kart World desde Hermit y probar una carrera.
+IMPORTANTE:
+Los resultados pueden variar según el procesador, memoria,
+versión de macOS y versión del motor.
 
-## Aplicar la configuración probada
+---
 
-Con el juego cerrado y dentro de la carpeta del repositorio, ejecutar:
+# 2. DESCARGAR LAS APLICACIONES
 
-```bash
-bash Scripts/aplicar_60fps.sh
-```
+Descarga las aplicaciones desde sus páginas oficiales.
 
-El script crea una copia de seguridad de `env.txt` y aplica:
+### A. HERMIT
 
-```ini
-DM_RENDER_SCALE=0.625
-DM_OPMODE=0
-DM_NVN_ENC_THREAD=1
-DM_NVN_SKIP_FS=1
-```
+Aplicación principal para preparar, compilar y ejecutar los juegos.
 
-No elimina los demás parámetros de configuración.
+DESCARGA:
+https://github.com/azmasm/hermit/releases/latest
 
-## Resultado medido
+Repositorio:
+https://github.com/azmasm/hermit
 
-En una prueba registrada con Performance Mode activado y una ventana de 300 frames:
+### B. NXNATIVE
+
+Motor de ejecución para juegos de Nintendo en Apple Silicon.
+
+Repositorio oficial:
+https://github.com/seedds/nxnative
+
+Documentación para Mac:
+https://nxnative.org/mac/
+
+### C. XCODE
+
+Herramientas de desarrollo y compilación de Apple.
+
+DESCARGA:
+https://apps.apple.com/app/xcode/id497799835
+
+Instala también el Metal Toolchain cuando lo solicite Xcode.
+
+### D. .NET 10 SDK
+
+Dependencia utilizada por Hermit.
+
+DESCARGA:
+https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+
+IMPORTANTE:
+Hermit incluye otras herramientas y comprueba los requisitos
+durante su configuración inicial.
+
+No necesitas instalar Python manualmente para utilizar la
+aplicación Hermit si su instalador ya proporciona lo necesario.
+
+---
+
+# 3. INSTALAR HERMIT
+
+1. Abre el enlace de descarga de Hermit.
+2. Descarga el instalador Hermit-<version>.pkg.
+3. Abre el archivo descargado.
+4. Sigue los pasos del instalador.
+5. Abre Hermit desde Aplicaciones.
+
+Si macOS bloquea la aplicación:
+
+1. Abre Ajustes del Sistema.
+2. Entra en Privacidad y seguridad.
+3. Busca el aviso de Hermit.
+4. Pulsa Abrir igualmente, si aparece.
+5. Confirma la apertura.
+
+Hazlo solamente con el instalador descargado del repositorio
+oficial del proyecto.
+
+---
+
+# 4. PREPARAR EL JUEGO ORIGINAL
+
+Este proyecto utiliza una copia original de Mario Kart World.
+
+Debes disponer de tus propios archivos del juego, obtenidos
+legalmente y preparados desde tu propia copia.
+
+1. Abre Hermit.
+2. Selecciona + Build game.
+3. Selecciona los archivos originales preparados.
+4. Comprueba que Hermit reconoce Mario Kart World.
+5. Revisa la versión detectada.
+6. Selecciona la compilación recomendada para tu Mac.
+7. Pulsa Build.
+8. Espera a que termine la compilación.
+
+La primera compilación puede tardar desde varios minutos
+hasta algunas horas.
+
+No cierres Hermit durante el proceso.
+
+---
+
+# 5. CONFIGURACIÓN DE RENDIMIENTO
+
+Nuestra configuración de referencia fue realizada en:
+
+- MacBook Air M4.
+- 16 GB de memoria.
+- Hermit.
+- Perfil mkw-neo (low memory), en la versión que utilizamos.
+- Mario Kart World original.
+
+Ajustes registrados:
+
+| Parámetro | Valor |
+|---|---|
+| Perfil | mkw-neo (low memory) |
+| Preset | DM_FAST_720 |
+| DM_RENDER_SCALE | 0.625 |
+| DM_OPMODE | 0 |
+| DM_NVN_ENC_THREAD | 1 |
+| DM_NVN_SKIP_FS | 1 |
+| Performance Mode | Activado |
+
+Estos valores corresponden a nuestro registro de pruebas.
+No se garantiza que todos estén disponibles en otras versiones.
+
+Si Hermit ofrece una compilación diferente, no fuerces
+parámetros antiguos sin comprobar su compatibilidad.
+
+---
+
+# 6. CÓMO CONSEGUIMOS LOS 60 FPS
+
+Nuestro procedimiento de prueba fue:
+
+1. Preparar el juego original.
+2. Abrirlo desde Hermit.
+3. Seleccionar el perfil de rendimiento utilizado.
+4. Activar Performance Mode.
+5. Mantener la escala de renderizado registrada.
+6. Iniciar una carrera.
+7. Esperar a que se estabilice el rendimiento.
+8. Comprobar los FPS mediante el indicador de rendimiento.
+9. Registrar los tiempos de fotograma.
+10. Comparar los resultados.
+
+RESULTADO REGISTRADO:
 
 | Métrica | Resultado |
 |---|---:|
-| FPS reportados | **60.0 FPS** |
-| Frame time p50 / p95 / máximo | 16.40 / 20.39 / 23.90 ms |
-| GPU p50 / p95 / máximo | 13.43 / 14.63 / 16.37 ms |
+| FPS reportados | 60.0 |
+| Frame time p50 | 16.40 ms |
+| Frame time p95 | 20.39 ms |
+| Frame time máximo | 23.90 ms |
+| GPU p50 | 13.43 ms |
+| GPU p95 | 14.63 ms |
+| GPU máximo | 16.37 ms |
 
-Es un resultado medido en esa prueba, no una garantía de 60 FPS constantes en todas las pistas o escenas.
+La medición corresponde a una ventana de 300 fotogramas.
 
-**Nota sobre la resolución:** `DM_FAST_720` es el preset de renderizado. `DM_RENDER_SCALE=0.625` no demuestra por sí solo que la salida de pantalla sea 1280 × 720; comprobarla con el overlay de nxnative.
+No representa una garantía de 60 FPS constantes en todas
+las pistas y situaciones.
 
-## Diagnóstico
+La resolución final debe comprobarse mediante el indicador
+de nxnative. La escala 0.625 no demuestra por sí sola
+una salida de pantalla de 1280 × 720.
 
-Con el juego abierto, después de jugar unos minutos:
+---
 
-```bash
-bash Scripts/diagnostico.sh
-```
+# 7. DIAGNÓSTICO AUTOMÁTICO
 
-El informe se guarda en el Escritorio como `MARIO_KART_WORLD_DIAGNOSTICO.txt`. `powermetrics` no sustituye una medición de FPS.
+Este repositorio incluye un script para medir:
 
-## Descargar
+- Consumo de CPU.
+- Consumo de GPU.
+- Estado térmico.
+- Memoria.
+- Alimentación.
 
-```bash
+Para utilizarlo:
+
+1. Descarga el repositorio.
+2. Abre Terminal.
+3. Copia estos comandos:
+
 git clone https://github.com/Cxrlos25/Mario-Kart-World-Mac-M4.git
+
 cd Mario-Kart-World-Mac-M4
-```
+
+bash Scripts/diagnostico.sh
+
+4. Introduce tu contraseña de macOS cuando se solicite.
+5. Espera aproximadamente 60 segundos.
+6. Busca el informe en tu Escritorio.
+
+Archivo generado:
+
+MARIO_KART_WORLD_DIAGNOSTICO.txt
+
+Este diagnóstico no sustituye una medición independiente
+de FPS.
+
+---
+
+# 8. RESTAURAR LA CONFIGURACIÓN
+
+Antes de modificar parámetros de nxnative, conserva una
+copia de seguridad de env.txt.
+
+El script avanzado del repositorio crea una copia de respaldo
+antes de modificar el archivo.
+
+Para restaurar una configuración anterior, cierra el juego
+y recupera el archivo de respaldo correspondiente.
+
+No elimines archivos de configuración sin tener una copia.
+
+---
+
+# 9. MARIO KART 8 DELUXE Y ASTRIS
+
+También realizamos una prueba independiente con Mario Kart 8 Deluxe
+mediante Astris.
+
+Astris se utilizó como referencia para estudiar:
+
+- Consumo energético.
+- Actividad de CPU y GPU.
+- Presión térmica.
+- Memoria.
+
+Mario Kart 8 Deluxe y Mario Kart World son juegos diferentes.
+Astris no es el método utilizado para ejecutar Mario Kart World.
+
+---
+
+# 10. SOLUCIÓN DE PROBLEMAS
+
+EL JUEGO NO ABRE:
+- Comprueba que la compilación haya terminado.
+- Espera unos minutos en el primer inicio.
+- Revisa los registros de Hermit y nxnative.
+
+EL JUEGO PRESENTA TIRONES:
+- Espera a que termine la compilación de shaders.
+- Comprueba la presión de memoria.
+- Revisa el estado térmico.
+- Compara los tiempos de fotograma.
+
+APARECEN ERRORES GRÁFICOS:
+- Desactiva el último ajuste modificado.
+- Recupera la configuración anterior.
+- Comprueba la compatibilidad del perfil.
+
+NO SE ALCANZAN LOS 60 FPS:
+- Comprueba que se esté utilizando el perfil correcto.
+- Verifica Performance Mode.
+- Comprueba la escala de renderizado.
+- Repite la prueba en las mismas condiciones.
+
+---
+
+# 11. CONTENIDO Y LEGALIDAD
+
+Este repositorio contiene documentación, configuraciones
+propias, scripts y resultados de pruebas.
+
+NO CONTIENE:
+
+- El videojuego original.
+- ROM, NSP o XCI.
+- Firmware de Nintendo.
+- Claves de descifrado.
+- Archivos originales protegidos.
+
+Cada usuario debe disponer de su propia copia original
+y gestionar sus archivos localmente.
+
+Este proyecto es independiente y no está afiliado a Nintendo.
+
+---
+
+# 12. REPOSITORIO
+
+GitHub:
+https://github.com/Cxrlos25/Mario-Kart-World-Mac-M4
+
+Objetivo:
+
+Documentar y reproducir nuestras pruebas de rendimiento
+en Apple Silicon, buscando 60 FPS, estabilidad y menor
+consumo energético.
+
+Proyecto de investigación y optimización independiente.
