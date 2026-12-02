@@ -1,20 +1,28 @@
-# Mario Kart World - MacBook Air M4
+# Mario Kart World - Mac M4
 
-Proyecto de optimización y análisis de rendimiento.
+## DESCARGAR
 
-## Hardware
-- MacBook Air M4
-- 16 GB RAM
+```bash
+git clone https://github.com/Cxrlos25/Mario-Kart-World-Mac-M4.git
+cd Mario-Kart-World-Mac-M4
+```
 
-## Entorno
-- Hermit
-- nxnative
+## EJECUTAR DIAGNOSTICO
 
-## Objetivos
-- Mantener 60 FPS.
-- Optimizar CPU y GPU.
-- Reducir temperatura y consumo.
-- Mantener resolución de 1280x720.
+```bash
+bash Scripts/diagnostico.sh
+```
 
-## Configuraciones
-Se documentarán los ajustes y pruebas realizados.
+## REQUISITOS
+- Mac Apple Silicon
+- Hermit instalado
+- Mario Kart World configurado
+
+## OBJETIVOS
+- Mantener 60 FPS
+- Resolucion 1280x720
+- Optimizar CPU y GPU
+- Reducir temperatura
+- Mejorar estabilidad
+
+El informe se guarda automaticamente en el Escritorio.
