@@ -1,4 +1,4 @@
-# MARIO KART WORLD EN MACBOOK AIR M4
+# MARIO KART WORLD CHIPS APPLE SILICON
 
 [▶ VER VIDEO DE LA PRUEBA](https://cxrlos25.github.io/Mario-Kart-World-Mac-M4/)
 
