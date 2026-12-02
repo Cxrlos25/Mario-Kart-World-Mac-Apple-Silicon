@@ -319,27 +319,23 @@ Proyecto de investigación y optimización independiente.
 En esta seccion documentamos los problemas encontrados durante
 las pruebas reales de Mario Kart World en MacBook Air M4.
 
-### 1. Errores graficos: lineas negras y huecos
+### 1. Errores gráficos: líneas negras o partes del escenario en negro
 
-![Captura del error gráfico](imagenes/error-grafico.jpeg)
+Si aparecen líneas negras o partes del escenario que no se ven bien, no te preocupes. No necesitas reinstalar el juego ni borrar archivos.
 
+Prueba estos pasos:
 
-**Problema observado:**
-- Aparicion de zonas negras en el escenario.
-- Geometria que no se representa correctamente.
-- Defectos visuales durante las carreras.
+1. Cierra Mario Kart World.
+2. Abre Hermit.
+3. Entra en los ajustes del perfil mkw-neo (low memory).
+4. Desactiva temporalmente Performance Mode.
+5. Abre nuevamente el juego y prueba el mismo circuito.
 
-**Procedimiento para diagnosticarlo:**
-1. Cerrar el juego.
-2. Guardar una copia de seguridad de env.txt.
-3. Desactivar temporalmente Performance Mode.
-4. Si el perfil lo permite, probar DM_NVN_SKIP_FS=0.
-5. Abrir nuevamente el juego desde Hermit.
-6. Revisar exactamente la misma zona del escenario.
+¿Se solucionó?
+- Si desaparecieron los errores, mantén el ajuste desactivado durante tus pruebas.
+- Si el problema continúa o empeora, vuelve a activar Performance Mode.
 
-IMPORTANTE: DM_NVN_SKIP_FS es un parametro que debemos aislar
-en las pruebas. No se ha confirmado que sea la causa unica
-de todos los defectos graficos.
+IMPORTANTE: Este cambio es reversible. No borres ni modifiques archivos del juego. Esta es una prueba para identificar el origen del problema, no una solución definitiva garantizada.
 
 ### 2. Caidas de FPS durante las carreras
 
