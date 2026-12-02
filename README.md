@@ -321,6 +321,8 @@ las pruebas reales de Mario Kart World en MacBook Air M4.
 
 ### 1. Errores gráficos: líneas negras o partes del escenario en negro
 
+![Ejemplo del error gráfico](imagenes/error-grafico.jpeg)
+
 Si aparecen líneas negras o partes del escenario que no se ven bien, no te preocupes. No necesitas reinstalar el juego ni borrar archivos.
 
 Prueba estos pasos:
