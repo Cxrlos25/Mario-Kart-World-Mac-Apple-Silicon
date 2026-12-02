@@ -2,6 +2,20 @@
 *.log
 *.tmp
 *.dmp
+
+# No subir archivos del juego ni firmware
 *.rom
 *.nsp
 *.xci
+*.nca
+*.nso
+*.nro
+*.tik
+*.keys
+prod.keys
+title.keys
+exefs/
+romfs/
+dump/
+firmware/
+juego-original/
