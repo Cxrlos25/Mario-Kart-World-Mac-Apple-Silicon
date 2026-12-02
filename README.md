@@ -21,7 +21,8 @@ Usa tu propia copia original de **Mario Kart World**, obtenida legalmente y prep
 3. Preparar el juego con tu copia original.
 4. En los ajustes del perfil, seleccionar **`DM_FAST_720`** (escala `0.625` y escalador MetalFX).
 5. Activar **Performance Mode**. En este perfil equivale a `DM_NVN_SKIP_FS=1` y omite una actualización de reflejos ambientales.
-6. Cerrar el juego y ejecutar el comando de aplicación de abajo.7. Volver a abrir Mario Kart World desde Hermit y probar una carrera.
+6. Cerrar el juego y ejecutar el comando de aplicación de abajo.
+7. Volver a abrir Mario Kart World desde Hermit y probar una carrera.
 
 ## Aplicar la configuración probada
 
@@ -54,9 +55,9 @@ En una prueba registrada con Performance Mode activado y una ventana de 300 fram
 
 Es un resultado medido en esa prueba, no una garantía de 60 FPS constantes en todas las pistas o escenas.
 
-**Desolución:** `DM_FAST_720` is el preset de renderizado. `DM_RENDER_SCALE=0.625` no demuestra por sí solo que la salida de pantalla sea 1280 × 720; comprobarla con el overlay de nxnative.
+**Nota sobre la resolución:** `DM_FAST_720` es el preset de renderizado. `DM_RENDER_SCALE=0.625` no demuestra por sí solo que la salida de pantalla sea 1280 × 720; comprobarla con el overlay de nxnative.
 
-## Diagnostico
+## Diagnóstico
 
 Con el juego abierto, después de jugar unos minutos:
 
