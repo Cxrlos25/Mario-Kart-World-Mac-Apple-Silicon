@@ -236,24 +236,7 @@ No elimines archivos de configuración sin tener una copia.
 
 ---
 
-# 9. MARIO KART 8 DELUXE Y ASTRIS
-
-También realizamos una prueba independiente con Mario Kart 8 Deluxe
-mediante Astris.
-
-Astris se utilizó como referencia para estudiar:
-
-- Consumo energético.
-- Actividad de CPU y GPU.
-- Presión térmica.
-- Memoria.
-
-Mario Kart 8 Deluxe y Mario Kart World son juegos diferentes.
-Astris no es el método utilizado para ejecutar Mario Kart World.
-
----
-
-# 10. SOLUCIÓN DE PROBLEMAS
+# 9. SOLUCIÓN DE PROBLEMAS
 
 EL JUEGO NO ABRE:
 - Comprueba que la compilación haya terminado.
@@ -279,7 +262,7 @@ NO SE ALCANZAN LOS 60 FPS:
 
 ---
 
-# 11. CONTENIDO Y LEGALIDAD
+# 10. CONTENIDO Y LEGALIDAD
 
 Este repositorio contiene documentación, configuraciones
 propias, scripts y resultados de pruebas.
@@ -299,7 +282,7 @@ Este proyecto es independiente y no está afiliado a Nintendo.
 
 ---
 
-# 12. REPOSITORIO
+# 11. REPOSITORIO
 
 GitHub:
 https://github.com/Cxrlos25/Mario-Kart-World-Mac-M4
